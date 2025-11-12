@@ -37,7 +37,7 @@ class HomePresenter(
             val hsv = floatArrayOf(
                 start + (diff * index).toFloat(), // H, matiz
                 100.0f, // S, saturação
-                100.0f// V, valor
+                100.0f // V, valor
             )
 
 
