@@ -36,16 +36,20 @@ object TranslatorHelper {
 
     fun translate(text: String, onTranslated: (String) -> Unit) {
         if (!isModelReady) {
-            onTranslated(text) // caso o modelo não esteja pronto, retorna original
+            Log.d("Teste", "Modelo não pronto. Retornando texto original.")
+            onTranslated(text)
             return
         }
 
+        Log.d("Teste", "Traduzindo texto: $text")
+
         translator?.translate(text)
             ?.addOnSuccessListener { translated ->
+                Log.d("Teste", "Texto traduzido: $translated")
                 onTranslated(translated)
             }
             ?.addOnFailureListener { e ->
-                Log.e("TranslatorHelper", "Erro ao traduzir '$text': ${e.message}")
+                Log.e("Teste", "Erro ao traduzir '$text': ${e.message}")
                 onTranslated(text)
             }
     }
