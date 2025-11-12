@@ -3,6 +3,7 @@ package co.tiagoaguiar.tutorial.jokerappdev.presentation
 import co.tiagoaguiar.tutorial.jokerappdev.data.CategoryRemoteDataSource
 import co.tiagoaguiar.tutorial.jokerappdev.data.ListCategoryCallback
 import co.tiagoaguiar.tutorial.jokerappdev.model.Category
+import co.tiagoaguiar.tutorial.jokerappdev.util.TranslatorHelper
 import co.tiagoaguiar.tutorial.jokerappdev.view.HomeFragment
 
 class HomePresenter(
@@ -12,15 +13,30 @@ class HomePresenter(
 
     fun findAllCategories() {
         view.showProgress()
-        dataSource.findAllCategories(this)
+
+        TranslatorHelper.initialize(
+            onReady = {
+                dataSource.findAllCategories(this)
+            },
+            onError = {
+                view.showFailure("Falha ao preparar tradutor offline: $it")
+                view.hideProgress()
+            }
+        )
     }
 
     override fun onSuccess(response: List<String>) {
-        val categories = response.map {
-            Category(it, 0xFFF0000)
-        }
+        val categories = mutableListOf<Category>()
 
-        view.showCategories(categories)
+        response.forEach { englishName ->
+            TranslatorHelper.translate(englishName) { translated ->
+                categories.add(Category(translated, 0xFFFF000)) // cor padrão
+
+                if (categories.size == response.size) {
+                    view.showCategories(categories)
+                }
+            }
+        }
     }
 
 

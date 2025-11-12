@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView
 import co.tiagoaguiar.tutorial.jokerappdev.R
 import co.tiagoaguiar.tutorial.jokerappdev.model.Category
 import co.tiagoaguiar.tutorial.jokerappdev.presentation.HomePresenter
+import co.tiagoaguiar.tutorial.jokerappdev.util.TranslatorHelper
 import com.xwray.groupie.GroupieAdapter
 
 class HomeFragment : Fragment() {
@@ -61,5 +62,11 @@ class HomeFragment : Fragment() {
     fun showFailure(message: String) {
         Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show()
     }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        TranslatorHelper.close()
+    }
+
 
 }
