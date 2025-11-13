@@ -13,6 +13,7 @@ import androidx.fragment.app.Fragment
 import co.tiagoaguiar.tutorial.jokerappdev.R
 import co.tiagoaguiar.tutorial.jokerappdev.model.Joke
 import co.tiagoaguiar.tutorial.jokerappdev.presentation.JokePresenter
+import com.google.android.material.floatingactionbutton.FloatingActionButton
 
 class JokeFragment : Fragment() {
 
@@ -46,6 +47,10 @@ class JokeFragment : Fragment() {
         activity?.findViewById<Toolbar>(R.id.toolbar)?.title = categoryName
         progressBar = view.findViewById(R.id.progress_bar)
         textView = view.findViewById(R.id.txt_joke)
+
+        view.findViewById<FloatingActionButton>(R.id.fab_joke).setOnClickListener {
+            presenter.findBy(categoryName)
+        }
 
         presenter.findBy(categoryName)
     }
