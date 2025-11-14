@@ -54,9 +54,4 @@ object TranslatorHelper {
             }
     }
 
-    fun close() {
-        translator?.close()
-        translator = null
-        isModelReady = false
-    }
 }
