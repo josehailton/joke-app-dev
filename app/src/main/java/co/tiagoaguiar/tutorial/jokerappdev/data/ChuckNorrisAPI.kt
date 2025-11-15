@@ -13,4 +13,7 @@ interface ChuckNorrisAPI {
     @GET("jokes/random")
     fun findBy(@Query("categoryName") categoryName: String, @Query("apiKey") apiKey: String = HTTPClient.API_KEY) : Call<Joke>
 
+    @GET("jokes/random")
+    fun findByJokeDay(@Query("apiKey") apiKey: String = HTTPClient.API_KEY) : Call<Joke>
+
 }
