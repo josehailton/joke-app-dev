@@ -14,6 +14,7 @@ import co.tiagoaguiar.tutorial.jokerappdev.R
 import co.tiagoaguiar.tutorial.jokerappdev.model.Joke
 import co.tiagoaguiar.tutorial.jokerappdev.presentation.JokePresenter
 import com.google.android.material.floatingactionbutton.FloatingActionButton
+import com.squareup.picasso.Picasso
 
 class JokeFragment : Fragment() {
 
@@ -42,22 +43,27 @@ class JokeFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val categoryName = arguments?.getString(CATEGORY_KEY)!!
+        val categoryName = arguments?.getString(CATEGORY_KEY)
 
         activity?.findViewById<Toolbar>(R.id.toolbar)?.title = categoryName
         progressBar = view.findViewById(R.id.progress_bar)
         textView = view.findViewById(R.id.txt_joke)
+        imageView = view.findViewById(R.id.img_joke)
 
-        view.findViewById<FloatingActionButton>(R.id.fab_joke).setOnClickListener {
+
+        if (categoryName != null) {
+            view.findViewById<FloatingActionButton>(R.id.fab_joke).setOnClickListener {
+                presenter.findBy(categoryName)
+            }
+
             presenter.findBy(categoryName)
         }
 
-        presenter.findBy(categoryName)
     }
 
     fun showJoke(joke: Joke) {
         textView.text = joke.text
-        // TODO: adicionar imagem
+        Picasso.get().load(joke.iconUrl).into(imageView)
     }
 
     fun showProgress() {
